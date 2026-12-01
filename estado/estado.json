@@ -1,1 +1,10 @@
-{ "itens": {}, "slots": {}, "whatsapp": {}, "resumos": {} }
+{
+ "itens": {},
+ "slots": {
+  "2026-12-01": {}
+ },
+ "whatsapp": {
+  "2026-12-01": {}
+ },
+ "resumos": {}
+}
