@@ -1,0 +1,133 @@
+{
+  "_sobre": "Configuração do bot do Lar Doce Preço, segundo o Cérebro (reports/Cérebro operacional Shopee casa.md). Para mudar de fase, troque 'fase' para A, B ou C.",
+  "canal_telegram": "@lardocepreco",
+  "fuso": "America/Sao_Paulo",
+  "fase": "A",
+  "tolerancia_minutos": 25,
+  "repostar_depois_de_dias": 7,
+  "comissao_minima": 0.07,
+
+  "faixas": {
+    "I":  { "nome": "isca",         "min": 19,  "max": 40,  "vendas": 300, "nota": 4.6 },
+    "MB": { "nome": "médio-baixo",  "min": 40,  "max": 80,  "vendas": 300, "nota": 4.6 },
+    "MA": { "nome": "médio-alto",   "min": 80,  "max": 150, "vendas": 300, "nota": 4.6 },
+    "A":  { "nome": "alto",         "min": 150, "max": 300, "vendas": 150, "nota": 4.7 },
+    "P":  { "nome": "premium",      "min": 300, "max": 600, "vendas": 100, "nota": 4.7 }
+  },
+  "_reserva": "Se não houver oferta boa na faixa do horário, desce uma faixa (nunca sobe).",
+  "ordem_faixas": ["I", "MB", "MA", "A", "P"],
+
+  "datas_campanha": ["2026-12-12", "2027-01-01", "2027-02-02", "2027-03-03", "2027-03-15"],
+
+  "grade": {
+    "util": [
+      { "hora": "07:15", "faixa": "I",  "fases": ["C"] },
+      { "hora": "08:00", "faixa": "A",  "fases": ["A", "B", "C"] },
+      { "hora": "09:30", "faixa": "I",  "fases": ["B", "C"] },
+      { "hora": "10:15", "faixa": "MB", "fases": ["C"] },
+      { "hora": "11:00", "faixa": "MA", "fases": ["A", "B", "C"] },
+      { "hora": "12:15", "faixa": "I",  "fases": ["A", "B", "C"] },
+      { "hora": "13:15", "faixa": "MB", "fases": ["A", "B", "C"] },
+      { "hora": "14:00", "faixa": "I",  "fases": ["C"] },
+      { "hora": "15:00", "faixa": "I",  "fases": ["B", "C"] },
+      { "hora": "16:00", "faixa": "A",  "fases": ["C"] },
+      { "hora": "17:00", "faixa": "A",  "fases": ["B", "C"] },
+      { "hora": "18:30", "faixa": "MB", "fases": ["A", "B", "C"] },
+      { "hora": "19:30", "faixa": "I",  "fases": ["A", "B", "C"] },
+      { "hora": "20:30", "faixa": "MA", "fases": ["A", "B", "C"], "destaque": true },
+      { "hora": "21:15", "faixa": "I",  "fases": ["A", "B", "C"] },
+      { "hora": "22:00", "faixa": "MB", "fases": ["B", "C"], "silencioso": true }
+    ],
+    "fds": [
+      { "hora": "09:00", "faixa": "MA", "fases": ["A", "B", "C"] },
+      { "hora": "10:30", "faixa": "I",  "fases": ["A", "B", "C"] },
+      { "hora": "11:15", "faixa": "MB", "fases": ["C"] },
+      { "hora": "12:00", "faixa": "MB", "fases": ["A", "B", "C"] },
+      { "hora": "13:30", "faixa": "I",  "fases": ["B", "C"] },
+      { "hora": "15:00", "faixa": "A",  "fases": ["A", "B", "C"] },
+      { "hora": "16:30", "faixa": "I",  "fases": ["B", "C"] },
+      { "hora": "18:30", "faixa": "MB", "fases": ["A", "B", "C"] },
+      { "hora": "19:30", "faixa": "I",  "fases": ["B", "C"] },
+      { "hora": "20:30", "faixa": "MA", "fases": ["A", "B", "C"], "destaque": true },
+      { "hora": "21:30", "faixa": "I",  "fases": ["A", "B", "C"] },
+      { "hora": "22:15", "faixa": "MB", "fases": ["C"], "silencioso": true }
+    ],
+    "campanha": [
+      { "hora": "00:00", "tipo": "abertura", "fases": ["A", "B", "C"] },
+      { "hora": "00:05", "faixa": "P",  "fases": ["A", "B", "C"] },
+      { "hora": "00:15", "faixa": "MA", "fases": ["A", "B", "C"] },
+      { "hora": "00:25", "faixa": "I",  "fases": ["A", "B", "C"] },
+      { "hora": "08:00", "faixa": "A",  "fases": ["A", "B", "C"] },
+      { "hora": "09:00", "faixa": "MA", "fases": ["A", "B", "C"] },
+      { "hora": "09:20", "faixa": "I",  "fases": ["B", "C"] },
+      { "hora": "10:30", "faixa": "MB", "fases": ["A", "B", "C"] },
+      { "hora": "12:00", "faixa": "P",  "fases": ["A", "B", "C"] },
+      { "hora": "12:20", "faixa": "MB", "fases": ["B", "C"] },
+      { "hora": "13:30", "faixa": "I",  "fases": ["A", "B", "C"] },
+      { "hora": "15:00", "faixa": "A",  "fases": ["B", "C"] },
+      { "hora": "16:30", "faixa": "I",  "fases": ["A", "B", "C"] },
+      { "hora": "18:00", "faixa": "A",  "fases": ["A", "B", "C"] },
+      { "hora": "18:20", "faixa": "MB", "fases": ["B", "C"] },
+      { "hora": "19:30", "faixa": "I",  "fases": ["A", "B", "C"] },
+      { "hora": "21:00", "faixa": "P",  "fases": ["A", "B", "C"], "destaque": true },
+      { "hora": "21:15", "faixa": "MA", "fases": ["B", "C"] },
+      { "hora": "21:30", "faixa": "I",  "fases": ["A", "B", "C"] },
+      { "hora": "22:30", "faixa": "MB", "fases": ["A", "B", "C"], "chamada": "Últimas horas da campanha!" },
+      { "hora": "23:30", "faixa": "MA", "fases": ["A", "B", "C"], "chamada": "Acaba à meia-noite!" }
+    ],
+    "vespera_campanha": [
+      { "hora": "23:30", "tipo": "aviso_campanha", "fases": ["A", "B", "C"] }
+    ]
+  },
+
+  "whatsapp": {
+    "util": [
+      { "hora": "09:00", "usa_slot": "08:00", "fases": ["B", "C"] },
+      { "hora": "12:00", "usa_slot": "11:00", "fases": ["A", "B", "C"] },
+      { "hora": "18:30", "usa_slot": "18:30", "fases": ["A", "B", "C"] },
+      { "hora": "20:30", "usa_slot": "20:30", "fases": ["A", "B", "C"] }
+    ],
+    "fds": [
+      { "hora": "11:00", "usa_slot": "10:30", "fases": ["A", "B", "C"] },
+      { "hora": "18:30", "usa_slot": "18:30", "fases": ["A", "B", "C"] },
+      { "hora": "20:30", "usa_slot": "20:30", "fases": ["A", "B", "C"] },
+      { "hora": "21:30", "usa_slot": "21:30", "fases": ["B", "C"] }
+    ],
+    "campanha": [
+      { "hora": "09:00", "usa_slot": "09:00", "fases": ["A", "B", "C"] },
+      { "hora": "12:00", "usa_slot": "12:00", "fases": ["A", "B", "C"] },
+      { "hora": "18:00", "usa_slot": "18:00", "fases": ["A", "B", "C"] },
+      { "hora": "21:00", "usa_slot": "21:00", "fases": ["A", "B", "C"] }
+    ],
+    "antecedencia_minutos": 10
+  },
+
+  "resumo_noturno": "21:30",
+
+  "_termos_bloqueados": "Produtos cujo nome tenha algum destes termos nunca entram (fora do nicho casa ou com risco jurídico).",
+  "termos_bloqueados": [
+    "berço", "bebê", "bebe", "infantil", "maternidade", "fralda", "mamadeira",
+    "pet", "cachorro", "gato", "coleira", "aquário",
+    "carro", "automotivo", "moto", "celular", "capinha", "fone",
+    "maquiagem", "suplemento", "creatina", "remédio", "medicamento", "emagrec",
+    "arma", "airsoft", "faca tática", "vape", "cigarro", "sexy", "erótic"
+  ],
+
+  "palavras_chave": [
+    "organizador cozinha", "pote hermetico", "porta temperos", "escorredor de louça",
+    "organizador geladeira", "utensilios cozinha silicone", "tabua de corte", "garrafa termica",
+    "jogo de lençol casal", "jogo de toalha banho", "manta sofa", "capa de almofada",
+    "organizador guarda roupa", "caixa organizadora", "sapateira", "luminaria led",
+    "cordão de luz led", "difusor de aromas", "vela aromatica", "tapete sala",
+    "cortina blackout", "espelho decorativo", "quadro decorativo", "organizador banheiro",
+    "porta escova de dente", "kit banheiro", "toalha de rosto", "mop limpeza",
+    "organizador de pia", "lixeira cozinha", "porta papel toalha", "ventilador",
+    "decoração natal", "pisca pisca natal", "presente casa", "jogo americano",
+    "taças", "jogo de copos", "toalha de mesa natal", "ventilador de mesa",
+    "mosquiteiro", "organizador mesa estudo"
+  ],
+  "palavras_ticket_alto": [
+    "jogo de panelas", "edredom", "cobre leito", "poltrona", "robo aspirador",
+    "aspirador portatil", "climatizador", "ventilador de teto", "jogo de cama king", "jogo de toalha banho"
+  ]
+}
