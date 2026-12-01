@@ -1,7 +1,40 @@
 {
- "itens": {},
+ "itens": {
+  "20599651009": {
+   "em": "2026-12-01T16:22:52.671Z",
+   "preco": "79.8",
+   "comissao": "0.22"
+  }
+ },
  "slots": {
-  "2026-12-01": {}
+  "2026-12-01": {
+   "13:15": {
+    "em": "2026-12-01T16:22:52.671Z",
+    "hora": "13:15",
+    "message_id": 4,
+    "itemId": 20599651009,
+    "nome": "Kit 35 Pires Coração Mesa Posta Café Cozinha Madeira Pinus",
+    "faixa": "MB",
+    "preco": "79.8",
+    "reaisPorVenda": 17.556,
+    "palavra": "jogo americano",
+    "link": "https://s.shopee.com.br/6VPs0ISmTI",
+    "oferta": {
+     "itemId": 20599651009,
+     "productName": "Kit 35 Pires Coração Mesa Posta Café Cozinha Madeira Pinus",
+     "priceMin": "79.8",
+     "priceMax": "79.8",
+     "priceDiscountRate": 50,
+     "commission": "17.556",
+     "commissionRate": "0.22",
+     "sales": 564,
+     "ratingStar": "4.9",
+     "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8259n-mt9wwxkpy9zb76",
+     "productLink": "https://shopee.com.br/product/722021572/20599651009",
+     "palavra": "jogo americano"
+    }
+   }
+  }
  },
  "whatsapp": {
   "2026-12-01": {}
