@@ -3,7 +3,7 @@
   "canal_telegram": "@lardocepreco",
   "fuso": "America/Sao_Paulo",
   "fase": "A",
-  "tolerancia_minutos": 25,
+  "tolerancia_minutos": 40,
   "repostar_depois_de_dias": 7,
   "comissao_minima": 0.07,
 

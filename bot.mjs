@@ -15,8 +15,9 @@ import { carregarEnv, PASTA_BOT } from "./lib/env.mjs";
 import { gerarLink, ofertaPorId } from "./lib/shopee.mjs";
 import { montarFila, montarPool, num, palavrasDoDia, pontuar, resumir, serveNaFaixa } from "./lib/selecao.mjs";
 import { nomeLimpo, postTelegram, postWhatsApp, subIds, textoAbertura, textoVespera } from "./lib/texto.mjs";
-import { mensagem, postarOferta } from "./lib/telegram.mjs";
+import { mensagem, postarOferta, totalDeMembros } from "./lib/telegram.mjs";
 import { visualizacoesDoCanal } from "./lib/visualizacoes.mjs";
+import { registrarEntradas, textoEntradas } from "./lib/entradas.mjs";
 import { naHora, nomeCampanha, relogio, slotsDoDia, somarDias, tipoDoDia, whatsappDoDia } from "./lib/agenda.mjs";
 
 carregarEnv();
@@ -44,14 +45,41 @@ function salvarEstado() {
   for (const chave of ["slots", "whatsapp", "resumos"]) {
     for (const d of Object.keys(estado[chave])) if (d < limite) delete estado[chave][d];
   }
+  // entradas por origem ficam 400 dias: são a base das decisões de crescimento
+  const limiteEntradas = somarDias(agora.data, -400);
+  for (const d of Object.keys(estado.entradas ?? {})) if (d < limiteEntradas) delete estado.entradas[d];
   mkdirSync(PASTA_ESTADO, { recursive: true });
   writeFileSync(arqEstado, JSON.stringify(estado, null, 1));
+}
+
+/* ---------- histórico de preços (base para os vídeos "Caiu o preço" com prova) ---------- */
+
+const arqPrecos = path.join(PASTA_ESTADO, "precos.json");
+
+/** Guarda o preço do dia dos 300 itens mais bem pontuados da busca. Mantém 60 registros por item
+ *  e esquece itens que não aparecem há 45 dias. */
+function registrarPrecos(pool, data) {
+  const precos = existsSync(arqPrecos) ? JSON.parse(readFileSync(arqPrecos, "utf8")) : {};
+  const dia = data.slice(2).replaceAll("-", "");
+  for (const o of [...pool].sort((a, b) => b.pontos - a.pontos).slice(0, 300)) {
+    const reg = (precos[o.itemId] ??= { n: nomeLimpo(o.productName, 50), h: [] });
+    const ultimo = reg.h[reg.h.length - 1];
+    if (ultimo?.[0] === dia) continue;
+    reg.h.push([dia, num(o.priceMin)]);
+    if (reg.h.length > 60) reg.h.shift();
+  }
+  const limite = somarDias(data, -45).slice(2).replaceAll("-", "");
+  for (const [id, reg] of Object.entries(precos)) if (reg.h[reg.h.length - 1][0] < limite) delete precos[id];
+  mkdirSync(PASTA_ESTADO, { recursive: true });
+  writeFileSync(arqPrecos, JSON.stringify(precos));
 }
 
 async function filaDe(data) {
   const arq = path.join(PASTA_ESTADO, `fila-${data}.json`);
   if (existsSync(arq)) return JSON.parse(readFileSync(arq, "utf8"));
-  const fila = await montarFila(config, estado, data, slotsDoDia(data, config));
+  const fila = await montarFila(config, estado, data, slotsDoDia(data, config), {
+    aoMontarPool: (pool) => registrarPrecos(pool, agora.data),
+  });
   mkdirSync(PASTA_ESTADO, { recursive: true });
   writeFileSync(arq, JSON.stringify(fila, null, 1));
   return fila;
@@ -166,6 +194,9 @@ async function resumoNoturno(data) {
   }
   if (!posts.length) linhas.push("Nenhum post hoje.");
   linhas.push("", `Visualizações somadas: ${totalViews}`);
+  const membros = await totalDeMembros(config.canal_telegram).catch(() => "?");
+  linhas.push(`👥 Membros no Telegram: ${membros}`);
+  linhas.push(`Entradas hoje por origem: ${textoEntradas(estado, data)}`);
 
   const amanha = somarDias(data, 1);
   const fila = await filaDe(amanha);
@@ -197,6 +228,12 @@ async function principal() {
   }
 
   const hoje = agora.data;
+  if (POSTAR) {
+    try {
+      const novas = await registrarEntradas(estado, hoje);
+      if (novas) console.log(`Novos membros desde a última execução: ${novas} (${textoEntradas(estado, hoje)})`);
+    } catch (e) { console.log(`Não consegui ler as entradas: ${e.message}`); }
+  }
   estado.slots[hoje] ??= {};
   estado.whatsapp[hoje] ??= {};
   const fila = await filaDe(hoje);
