@@ -4,6 +4,11 @@
    "em": "2026-12-01T16:22:52.671Z",
    "preco": "79.8",
    "comissao": "0.22"
+  },
+  "58264520557": {
+   "em": "2026-12-02T11:07:05.968Z",
+   "preco": "299",
+   "comissao": "0.17"
   }
  },
  "slots": {
@@ -35,7 +40,34 @@
     }
    }
   },
-  "2026-12-02": {}
+  "2026-12-02": {
+   "08:00": {
+    "em": "2026-12-02T11:07:05.968Z",
+    "hora": "08:00",
+    "message_id": 5,
+    "itemId": 58264520557,
+    "nome": "Lynkalat Ventilador Teto com Luz Silencioso Controle Remoto",
+    "faixa": "A",
+    "preco": "299",
+    "reaisPorVenda": 50.83,
+    "palavra": "ventilador de teto",
+    "link": "https://s.shopee.com.br/3g5hsIJoh0",
+    "oferta": {
+     "itemId": 58264520557,
+     "productName": "LYNKALAT Ventilador Teto Com Luz Silencioso Controle Remoto Economica Instalação Fácil LED Bivolt",
+     "priceMin": "299",
+     "priceMax": "299",
+     "priceDiscountRate": 57,
+     "commission": "50.83",
+     "commissionRate": "0.17",
+     "sales": 626,
+     "ratingStar": "4.8",
+     "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lr-mqskatha4xdvad",
+     "productLink": "https://shopee.com.br/product/1824020058/58264520557",
+     "palavra": "ventilador de teto"
+    }
+   }
+  }
  },
  "whatsapp": {
   "2026-12-01": {},
