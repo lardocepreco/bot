@@ -9,6 +9,11 @@
    "em": "2026-12-02T11:07:05.968Z",
    "preco": "299",
    "comissao": "0.17"
+  },
+  "23493088476": {
+   "em": "2026-12-02T14:00:39.012Z",
+   "preco": "120",
+   "comissao": "0.16"
   }
  },
  "slots": {
@@ -65,6 +70,32 @@
      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lr-mqskatha4xdvad",
      "productLink": "https://shopee.com.br/product/1824020058/58264520557",
      "palavra": "ventilador de teto"
+    }
+   },
+   "11:00": {
+    "em": "2026-12-02T14:00:39.012Z",
+    "hora": "11:00",
+    "message_id": 6,
+    "itemId": 23493088476,
+    "nome": "Jogo de Toalhas 4 Peças",
+    "faixa": "MA",
+    "preco": "120",
+    "reaisPorVenda": 19.2,
+    "palavra": "jogo de toalha banho",
+    "link": "https://s.shopee.com.br/9zzlbqrpi9",
+    "oferta": {
+     "itemId": 23493088476,
+     "productName": "Jogo De Toalhas 4 Peças - Banho e Rosto Algodão Antipiling Yuna Karsten - BF Casa",
+     "priceMin": "120",
+     "priceMax": "141.05",
+     "priceDiscountRate": 53,
+     "commission": "19.2",
+     "commissionRate": "0.16",
+     "sales": 3011,
+     "ratingStar": "4.9",
+     "imageUrl": "https://cf.shopee.com.br/file/br-11134201-820lq-mqxxfib8s6iuea",
+     "productLink": "https://shopee.com.br/product/1264071501/23493088476",
+     "palavra": "jogo de toalha banho"
     }
    }
   }
