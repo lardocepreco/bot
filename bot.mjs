@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { carregarEnv, PASTA_BOT } from "./lib/env.mjs";
 import { gerarLink, ofertaPorId } from "./lib/shopee.mjs";
-import { montarFila, montarPool, num, palavrasDoDia, pontuar, resumir, serveNaFaixa } from "./lib/selecao.mjs";
+import { funilDoPool, montarFila, montarPool, num, palavrasDoDia, pontuar, resumir, serveNaFaixa } from "./lib/selecao.mjs";
 import { nomeLimpo, postTelegram, postWhatsApp, subIds, textoAbertura, textoVespera } from "./lib/texto.mjs";
 import { mensagem, postarOferta, totalDeMembros } from "./lib/telegram.mjs";
 import { visualizacoesDoCanal } from "./lib/visualizacoes.mjs";
@@ -78,7 +78,12 @@ async function filaDe(data) {
   const arq = path.join(PASTA_ESTADO, `fila-${data}.json`);
   if (existsSync(arq)) return JSON.parse(readFileSync(arq, "utf8"));
   const fila = await montarFila(config, estado, data, slotsDoDia(data, config), {
-    aoMontarPool: (pool) => registrarPrecos(pool, agora.data),
+    aoMontarPool: (pool) => {
+      registrarPrecos(pool, agora.data);
+      const funil = { ...funilDoPool(pool, config), postados: slotsDoDia(data, config).filter((s) => s.faixa).length };
+      mkdirSync(PASTA_ESTADO, { recursive: true });
+      writeFileSync(path.join(PASTA_ESTADO, `funil-${data}.json`), JSON.stringify(funil));
+    },
   });
   mkdirSync(PASTA_ESTADO, { recursive: true });
   writeFileSync(arq, JSON.stringify(fila, null, 1));
